@@ -1,0 +1,9 @@
+# .gitignore
+node_modules/
+.env
+*.pkl
+__pycache__/
+build/
+dist/
+migrations/
+.DS_Store
