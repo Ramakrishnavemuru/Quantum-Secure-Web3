@@ -1,31 +1,21 @@
-# Quantum Secure Web3 — architecture notes
+# Quantum Secure Web3
 
-This project explores how post-quantum cryptography, blockchain transactions and threat detection might fit into a single Web3 application. It is an experimental implementation, not a claim of independently verified quantum resistance.
+These notes describe an experimental architecture combining post-quantum cryptography, blockchain transactions and threat detection.
 
 ![Architecture diagram](architecture-diagram.png)
 
-| Directory | Responsibility |
-| --- | --- |
-| [backend](../backend/) | Node.js API, PostgreSQL integration and transaction services |
-| [frontend](../frontend/) | React dashboard and transaction interface |
-| [blockchain](../blockchain/) | Solidity contract and Truffle deployment |
-| [cryptography](../cryptography/) | OQS integration and key-management experiments |
-| [ai-security](../ai-security/) | Python threat-detection experiments |
+The [backend](../backend/) uses Node.js and PostgreSQL. A [React frontend](../frontend/) provides the transaction interface. Solidity contracts and Truffle configuration are under [blockchain](../blockchain/), with OQS and key management experiments under [cryptography](../cryptography/) and Python detection work in [ai-security](../ai-security/).
 
-## Local development
+## Starting the services
 
-Run the services in separate terminals from their respective directories.
+Run each command from its respective directory:
 
 ```sh
-# backend
+# backend and frontend, separately
 npm install
 npm start
 
-# frontend
-npm install
-npm start
-
-# blockchain (requires a configured development network)
+# blockchain
 truffle migrate --network development
 
 # ai-security
@@ -33,4 +23,4 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Configure the database, development blockchain and service environment before running the complete system. Review the individual dependency files and cryptography integration before using any real keys or assets.
+Configure PostgreSQL, the local blockchain and service environment first. This is research code, not a verified quantum-resistant system; review the integrations before using real keys or assets.
