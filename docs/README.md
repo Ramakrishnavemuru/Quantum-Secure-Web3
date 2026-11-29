@@ -1,49 +1,36 @@
-# docs/README.md
-# Quantum Secure Web3
+# Quantum Secure Web3 — architecture notes
 
-## Overview
-This project secures Web3 applications against quantum threats using:
-- **Quantum-resistant cryptography** (OQS library)
-- **Ethereum blockchain** with Solidity smart contracts
-- **AI-powered threat detection**
-- **Node.js backend with PostgreSQL**
-- **React.js frontend**
+This project explores how post-quantum cryptography, blockchain transactions and threat detection might fit into a single Web3 application. It is an experimental implementation, not a claim of independently verified quantum resistance.
 
-## Folder Structure
+![Architecture diagram](architecture-diagram.png)
+
+| Directory | Responsibility |
+| --- | --- |
+| [backend](../backend/) | Node.js API, PostgreSQL integration and transaction services |
+| [frontend](../frontend/) | React dashboard and transaction interface |
+| [blockchain](../blockchain/) | Solidity contract and Truffle deployment |
+| [cryptography](../cryptography/) | OQS integration and key-management experiments |
+| [ai-security](../ai-security/) | Python threat-detection experiments |
+
+## Local development
+
+Run the services in separate terminals from their respective directories.
+
+```sh
+# backend
+npm install
+npm start
+
+# frontend
+npm install
+npm start
+
+# blockchain (requires a configured development network)
+truffle migrate --network development
+
+# ai-security
+pip install -r requirements.txt
+python app.py
 ```
-Quantum-Secure-Web3/
-│── backend/
-│── frontend/
-│── blockchain/
-│── ai-security/
-│── cryptography/
-│── docs/
-│   ├── README.md
-│   ├── architecture-diagram.png
-│── .gitignore
-```
 
-## Setup Instructions
-1. **Backend**
-   ```sh
-   cd backend
-   npm install
-   npm start
-   ```
-2. **Frontend**
-   ```sh
-   cd frontend
-   npm install
-   npm start
-   ```
-3. **Blockchain**
-   ```sh
-   cd blockchain
-   truffle migrate --network development
-   ```
-4. **AI Security**
-   ```sh
-   cd ai-security
-   pip install -r requirements.txt
-   python app.py
-   ```
+Configure the database, development blockchain and service environment before running the complete system. Review the individual dependency files and cryptography integration before using any real keys or assets.
